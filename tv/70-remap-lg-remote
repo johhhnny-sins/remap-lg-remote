@@ -1,0 +1,82 @@
+#!/bin/sh
+# remap-lg-remote: makes one button of the LG remote send the code of another button, for example Alexa -> OK.
+# Homebrew Channel runs this file at boot, as root, from /var/lib/webosbrew/init.d/
+# Undo on the TV, without a PC:  sh /var/lib/webosbrew/init.d/70-remap-lg-remote undo
+# Written by remap-remote.ps1. Pairs of codes, button:sends
+MAP=""
+
+D=${D:-/media/developer/cleanyourtv/inputhook}   # the key hook that CleanYourTV brings; it is not part of this project
+C=${C:-/home/root/.config/lginputhook/keybinds.json}
+KEYLOG=${KEYLOG:-/tmp/lginput-hook-lginput2.log}
+LOG=${LOG:-/tmp/remap-lg-remote.log}
+PID=${PID:-/tmp/remap-lg-remote.pid}
+PROC=${PROC:-/proc}
+
+log() { echo "$(cut -d. -f1 /proc/uptime) $*" >> "$LOG"; }
+entry() { echo "\"${1%:*}\":{\"action\":\"replace\",\"keycode\":${1#*:}}"; }
+service() { pidof lginput2 | cut -d' ' -f1; }
+attached() { grep -qs libinputhookpp "$PROC/$1/maps"; }
+binds() { [ -s "$C" ] && cat "$C" || echo '{}'; }
+# the hook reloads the file when it is written
+save() { mkdir -p "${C%/*}" && echo "$1" > "$C"; }
+
+# Adds our pairs and leaves the other rules in the file alone. Changes nothing if a button already has another rule.
+add() {
+  b=$(binds)
+  for m in $MAP; do
+    case "$b" in *"$(entry "$m")"*) continue ;; esac
+    echo "$b" | grep -q "\"${m%:*}\" *:" && { echo "TAKEN ${m%:*}"; return 1; }
+    if [ "$(echo "$b" | tr -d ' \n')" = '{}' ]; then b="{$(entry "$m")}"
+    else b=$(echo "$b" | sed "1s/{/{$(entry "$m"),/"); fi
+  done
+  [ "$b" = "$(binds)" ] || save "$b"
+}
+drop() {
+  b=$(binds)
+  for m in $MAP; do e=$(entry "$m"); b=$(echo "$b" | sed "s/$e,//; s/,$e//; s/$e//"); done
+  [ "$b" = "$(binds)" ] || save "$b"
+}
+
+# Puts the hook into LG's input service, until the TV restarts
+attach() {
+  p=$(service)
+  [ -n "$p" ] || return 1
+  attached "$p" && return 0
+  [ -s "$C" ] || save '{}'
+  timeout 20 "$D/ezinject" -l "$KEYLOG" "$p" "$D/libinputhookpp.so" >/dev/null 2>&1
+  sleep 1; attached "$p"
+}
+
+stop_loop() {
+  p=$(cat "$PID" 2>/dev/null)
+  [ -n "$p" ] && grep -qs remap-lg-remote "/proc/$p/cmdline" && kill "$p"
+  rm -f "$PID"
+}
+# undo and a newer copy both take the PID file away: then this copy ends
+current() { [ "$(cat "$PID" 2>/dev/null)" = $$ ] && [ -f "$0" ] || exit 0; }
+
+case "$1" in
+  run)
+    echo $$ > "$PID"; log started
+    add >> "$LOG"
+    last=""; at=0; bad=0
+    while current; do
+      p=$(service); now=$(cut -d. -f1 /proc/uptime)
+      if [ -n "$p" ] && ! attached "$p"; then
+        # LG's input service ended within a minute after the hook went in, twice: leave the remote as LG made it
+        [ -n "$last" ] && [ $((now - at)) -lt 60 ] && bad=$((bad + 1))
+        [ $bad -ge 2 ] && { log "stopped: the input service does not accept the hook"; rm -f "$PID"; exit 1; }
+        if attach; then log "attached to $p"; else log "could not attach to $p"; fi
+        last=$p; at=$now
+      fi
+      sleep "${TICK:-15}"
+    done ;;
+  learn)   # prints the code of every button pressed in the next $2 seconds
+    attach || { echo NOHOOK; exit 1; }
+    n=$(($(wc -c < "$KEYLOG") + 1)); sleep "$2"
+    tail -c +$n "$KEYLOG" | sed -n 's/.*state=1 uinput_code=\([0-9]*\).*/CODE \1/p' | awk '!s[$0]++' ;;
+  check) (save() { :; }; add) && echo FREE ;;
+  drop) drop ;;
+  undo) stop_loop; drop; rm -f "$0"; echo "UNDO OK. The button works as before." ;;
+  '') stop_loop; (sh "$0" run </dev/null >/dev/null 2>&1 &) ;;
+esac
