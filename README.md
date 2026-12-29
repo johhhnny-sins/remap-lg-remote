@@ -1,5 +1,7 @@
 # Remap LG Magic Remote Buttons: Turn the Alexa Button into OK, Reversible
 
+![A thumb pressing a TV remote in front of the words Remap LG OK](images/banner.png)
+
 Is the OK button on your LG remote not working, or only when you press it very hard? Remap LG Remote makes another button, for example Alexa, send OK instead. It works on a **rooted** LG webOS TV, from a Windows PC, and **Undo.bat** gives the button back its old function.
 
 **Used on:** LG 50QNED80 (webOS 25, version 10.3.2) with an MR24 Magic Remote
@@ -59,6 +61,8 @@ The remapped button loses its old function. The other buttons, and rules made by
 | Internet connection | Only to download | |
 
 ## Quick start
+
+![Four steps: open Start.bat, press the button, press Enter, undo](images/steps.png)
 
 1. Turn the TV on. Find its IP address in the TV's network settings.
 2. Extract the whole ZIP. Do not run it from inside the archive.
@@ -138,3 +142,5 @@ Open an [issue](../../issues) with your TV model, webOS version, remote model (f
 [PolyForm Noncommercial 1.0.0](LICENSE). Free for noncommercial use. For commercial use, ask first in an [issue](../../issues). Independent project, not affiliated with LG, Amazon, Rakuten or the webosbrew project. Use at your own risk.
 
 The key hook, [inputhookpp](https://github.com/sundermann/inputhookpp) (GPL-3.0), comes with CleanYourTV. It is neither included nor changed here.
+
+The banner uses two photos from Pixabay ([main photo](https://pixabay.com/photos/remote-control-isolated-cut-out-hand-2116231/), [thumbs-up](https://pixabay.com/photos/hand-finger-like-arm-thumbs-up-5983039/)), which stay under the [Pixabay Content License](https://pixabay.com/service/license-summary/).
