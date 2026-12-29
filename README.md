@@ -1,6 +1,6 @@
 # Remap LG Magic Remote Buttons: Turn the Alexa Button into OK, Reversible
 
-Remap LG Remote makes one button of the LG Magic Remote do the job of another, on a **rooted** LG webOS TV, from a Windows PC. It was made for a remote whose OK button only worked when pressed very hard: the Alexa button now sends OK. **Undo.bat** gives the button back its old function.
+Is the OK button on your LG remote not working, or only when you press it very hard? Remap LG Remote makes another button, for example Alexa, send OK instead. It works on a **rooted** LG webOS TV, from a Windows PC, and **Undo.bat** gives the button back its old function.
 
 **Used on:** LG 50QNED80 (webOS 25, version 10.3.2) with an MR24 Magic Remote
 
@@ -12,6 +12,18 @@ Remap LG Remote makes one button of the LG Magic Remote do the job of another, o
 
 > [!NOTE]
 > **Early version (0.1), tested on one TV.** Run it with `-Simulate` first.
+
+## The problem: the OK button stopped working
+
+On the LG Magic Remote, OK is the wheel itself, pressed down. It is used for almost everything: opening apps, choosing a video, pausing. When its contact gets dirty or worn, you have to press harder and harder, until it hardly works at all. The rest of the remote can still be fine.
+
+Three signs that the button is the cause, and not the TV:
+
+- OK works if you press it very hard
+- the arrows, Home and volume respond normally
+- new batteries change nothing
+
+Cleaning around the wheel is worth trying first (see the [FAQ](#faq)). If that does not help, this tool moves OK to a button you do not use, so you can keep the remote.
 
 ## What has been tested
 
