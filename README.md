@@ -1,8 +1,10 @@
-# Remap LG Magic Remote Buttons: Turn the Alexa Button into OK, Reversible
+# Remap LG Magic Remote Buttons: Make Any Button Work as Another, Reversible
 
-![A thumb pressing a TV remote in front of the words Remap LG OK](images/banner.png)
+![A thumb pressing a TV remote in front of the words Remap LG TV](images/banner.png)
 
-Is the OK button on your LG remote not working, or only when you press it very hard? Remap LG Remote makes another button, for example Alexa, send OK instead. It works on a **rooted** LG webOS TV, from a Windows PC, and **Undo.bat** gives the button back its old function.
+**English** · [中文](README.zh-CN.md) · [हिन्दी](README.hi.md) · [Español](README.es.md) · [العربية](README.ar.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Română](README.ro.md)
+
+Remap LG Remote makes a button of your LG Magic Remote do the job of another button. Give Alexa, Netflix or any other button you never use a job you need, for example OK when the OK button is worn out. It works on a **rooted** LG webOS TV, from a Windows PC, and **Undo.bat** gives every button back its old function.
 
 **Used on:** LG 50QNED80 (webOS 25, version 10.3.2) with an MR24 Magic Remote
 
@@ -15,17 +17,15 @@ Is the OK button on your LG remote not working, or only when you press it very h
 > [!NOTE]
 > **Early version (0.1), tested on one TV.** Run it with `-Simulate` first.
 
-## The problem: the OK button stopped working
+## When it helps
 
-On the LG Magic Remote, OK is the wheel itself, pressed down. It is used for almost everything: opening apps, choosing a video, pausing. When its contact gets dirty or worn, you have to press harder and harder, until it hardly works at all. The rest of the remote can still be fine.
+- **A button is worn out.** The OK button works only when you press it very hard, or not at all. Move its job to a button you do not use, and keep the remote.
+- **You keep pressing a button by mistake.** Make the Alexa or Netflix button do something harmless.
+- **A button is in the wrong place.** Give its job to a second button, closer to your thumb.
 
-Three signs that the button is the cause, and not the TV:
+You choose both buttons by pressing them on the remote, so you do not need to know any codes.
 
-- OK works if you press it very hard
-- the arrows, Home and volume respond normally
-- new batteries change nothing
-
-Cleaning around the wheel is worth trying first (see the [FAQ](#faq)). If that does not help, this tool moves OK to a button you do not use, so you can keep the remote.
+Is it the button, or the TV? It is probably the button if the arrows, Home and volume respond normally, new batteries change nothing, and OK works when you press it very hard. Cleaning around it is worth trying first (see the [FAQ](#faq)).
 
 ## What has been tested
 
@@ -34,8 +34,8 @@ Cleaning around the wheel is worth trying first (see the [FAQ](#faq)). If that d
 | LG 50QNED80, webOS 10.3.2, MR24 remote, with CleanYourTV installed | Alexa button sends OK. Simulation, installing, status and undo. |
 | Start after unplugging the TV | Not tested yet |
 | OK with the pointer on screen | Not confirmed. The TV uses another code there, see the [FAQ](#faq). |
-| Remapping to a button other than OK | Not tested on a TV |
-| Simulated TV | Automatic tests for adding, removing, keeping other rules, attaching again and giving up |
+| Other pairs, for example Rakuten TV working as Home | Tested on a simulated TV only |
+| Simulated TV | Choosing by pressing both buttons, two buttons at once, simulation, status, undo, and keeping rules made by other tools |
 | Other LG models, remotes and webOS versions | Not tested. The tool stops if it does not find what it needs. |
 | LG TVs without root | Does not work |
 
@@ -43,11 +43,14 @@ Cleaning around the wheel is worth trying first (see the [FAQ](#faq)). If that d
 
 | Step | Change |
 |---|---|
-| Listens | You press the button, and the tool shows its code |
-| Remaps | The TV receives the code you chose instead, OK by default. Holding the button works like holding the other one. |
+| Listens | You press the button you want to change |
+| Asks | You press Enter for OK, or **P** and then the button it should work like |
+| Remaps | From then on, the TV receives the code of the second button |
 | Keeps it | A small script on the TV sets it again each time the TV starts, about one minute after it turns on |
 
-The remapped button loses its old function. The other buttons, and rules made by other tools, stay as they are.
+The remapped button loses its old function. The other buttons, and rules made by other tools, stay as they are. You can remap several buttons: run the tool once for each.
+
+Two limits: OK itself cannot be changed, because you could no longer select anything, and the tool must be able to hear the button. Leave Power and Back alone too, so you can always turn the TV off and go back.
 
 ## Prerequisites and dependencies
 
@@ -62,17 +65,18 @@ The remapped button loses its old function. The other buttons, and rules made by
 
 ## Quick start
 
-![Four steps: open Start.bat, press the button, press Enter, undo](images/steps.png)
+![Four steps: open Start.bat, press the button, choose its new job, undo](images/steps.png)
 
 1. Turn the TV on. Find its IP address in the TV's network settings.
 2. Extract the whole ZIP. Do not run it from inside the archive.
 3. Open **Start.bat** and type the IP address.
 4. When it says so, press the button you want to change, two or three times.
-5. Press Enter to make it send OK, then try it on the TV.
+5. Press Enter to make it work as OK. For anything else, type `P`, press Enter, then press the button it should work like.
+6. Try it on the TV.
 
 ## Undo
 
-Open **Undo.bat** and type the IP address. The button works as before right away. If the PC is not available, run this on the TV as root:
+Open **Undo.bat** and type the IP address. All remapped buttons work as before right away. If the PC is not available, run this on the TV as root:
 
 ```sh
 sh /var/lib/webosbrew/init.d/70-remap-lg-remote undo
@@ -84,18 +88,18 @@ The key hook itself stays loaded, without rules from this tool, until the TV res
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\remap-remote.ps1 -Tv 192.168.1.50 -Learn
-powershell -ExecutionPolicy Bypass -File .\remap-remote.ps1 -Tv 192.168.1.50 -Map 1086=ok -Simulate
-powershell -ExecutionPolicy Bypass -File .\remap-remote.ps1 -Tv 192.168.1.50 -Map 1086=ok
+powershell -ExecutionPolicy Bypass -File .\remap-remote.ps1 -Tv 192.168.1.50 -Map 1044=773 -Simulate
+powershell -ExecutionPolicy Bypass -File .\remap-remote.ps1 -Tv 192.168.1.50 -Map 1044=773,1086=ok
 powershell -ExecutionPolicy Bypass -File .\remap-remote.ps1 -Tv 192.168.1.50 -Status
 powershell -ExecutionPolicy Bypass -File .\remap-remote.ps1 -Tv 192.168.1.50 -Undo
 ```
 
 - `-Learn`: prints the codes of the buttons you press in the next 15 seconds
-- `-Map`: `button=code`, separated by commas. `ok` means code 28. A second run adds to the first.
+- `-Map`: `button=code`, separated by commas. The example makes Rakuten TV work as Home and Alexa as OK. A second run adds to the first.
 - `-Simulate`: shows what `-Map` would set
 - `-Key`: the path of your SSH key, if it is not in the default place
 
-Codes seen on the MR24 remote:
+Codes seen on the MR24 remote. Yours can be different, so check with `-Learn`:
 
 | Button | Code |
 |---|---|
@@ -110,7 +114,7 @@ Codes seen on the MR24 remote:
 
 [`AGENTS.md`](AGENTS.md) tells the agent how to work on the TV safely. Codex reads it automatically, and Claude Code loads it through `CLAUDE.md`. In any other tool, ask it to read `AGENTS.md` first.
 
-> Read AGENTS.md. My rooted LG TV is at 192.168.1.50 and the OK button of the remote is worn out. Help me use another button for OK, and ask me before you change anything.
+> Read AGENTS.md. My rooted LG TV is at 192.168.1.50. Help me make one button of the remote work as another one, and ask me before you change anything.
 
 ## Alternatives
 
@@ -119,7 +123,11 @@ Codes seen on the MR24 remote:
 | [CleanYourTV](https://github.com/lasharor/cleanyourtv-WebOS) | A button that opens an app or an input, from a menu on the TV. Its menu has no OK action. |
 | [LG Input Hook](https://github.com/Simon34545/lginputhook) | An app on the TV that disables a button, replaces it or runs a command, without CleanYourTV |
 
+Is the TV slow too? [Debloat LG TV](https://github.com/johhhnny-sins/debloat-lg-tv) frees up memory on the same kind of rooted TV.
+
 ## FAQ
+
+**Can I remap the Netflix, Alexa or Prime Video button?** Yes, if the tool hears the button when you press it. So far, only the Alexa button has been remapped on a real TV.
 
 **My LG remote's OK button does not work. Should I clean it first?** Yes. Take the batteries out and clean around the wheel with a cotton swab dampened with isopropyl alcohol. Remap it if that does not help.
 
@@ -127,7 +135,7 @@ Codes seen on the MR24 remote:
 
 **Can it break the TV?** It does not change the firmware or system partitions. It loads a hook into LG's input service while the TV runs. If that service ends twice soon after, the script gives up and the remote stays as LG made it. Undo or a restart without the script removes it.
 
-**The button does not click where the pointer is.** The TV uses code 28 with the arrows and 272 with the pointer. One button can send only one of them. Press an arrow first, then the button.
+**My new OK button does not click where the pointer is.** The TV uses code 28 with the arrows and 272 with the pointer. One button can send only one of them. Press an arrow first, then the button.
 
 **The old function still works after I turn on the TV.** The script starts about one minute after the TV. Standby does not count as a restart.
 
@@ -136,6 +144,8 @@ Codes seen on the MR24 remote:
 ## Contributing
 
 Open an [issue](../../issues) with your TV model, webOS version, remote model (for example MR24) and the button codes you found. Do not post passwords or SSH keys.
+
+Questions or ideas? Ask in [Discussions](../../discussions).
 
 ## License
 

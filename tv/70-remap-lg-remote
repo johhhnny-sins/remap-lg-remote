@@ -1,5 +1,5 @@
 #!/bin/sh
-# remap-lg-remote: makes one button of the LG remote send the code of another button, for example Alexa -> OK.
+# remap-lg-remote: makes one button of the LG remote send the code of another button, for example Alexa -> OK. Any button can be used, except OK itself.
 # Homebrew Channel runs this file at boot, as root, from /var/lib/webosbrew/init.d/
 # Undo on the TV, without a PC:  sh /var/lib/webosbrew/init.d/70-remap-lg-remote undo
 # Written by remap-remote.ps1. Pairs of codes, button:sends

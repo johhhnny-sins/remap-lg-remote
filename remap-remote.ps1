@@ -3,6 +3,7 @@
 # Button codes:      .\remap-remote.ps1 -Tv 192.168.1.50 -Learn
 # Preview only:      .\remap-remote.ps1 -Tv 192.168.1.50 -Map 1086=ok -Simulate
 # Alexa sends OK:    .\remap-remote.ps1 -Tv 192.168.1.50 -Map 1086=ok
+# Any other pair:    .\remap-remote.ps1 -Tv 192.168.1.50 -Map 1044=773
 # What is set:       .\remap-remote.ps1 -Tv 192.168.1.50 -Status
 # Undo:              .\remap-remote.ps1 -Tv 192.168.1.50 -Undo
 param([string]$Tv, [string]$Key, [string]$Map, [switch]$Learn, [switch]$Simulate, [switch]$Status, [switch]$Undo)
@@ -86,8 +87,8 @@ if ($Status) {
 if (-not $t.hook) { Stop-Pack 'The key hook was not found. Install CleanYourTV on the TV first. See README.md, Prerequisites.' }
 if (-not $t.service) { Stop-Pack 'This TV does not have the input service this tool works with (lginput2). Nothing was changed.' }
 
-function Get-Codes {
-  Write-Host "`nPress the button on the remote NOW, two or three times. Listening for 15 seconds..." -ForegroundColor Cyan
+function Get-Codes($which = 'the button') {
+  Write-Host "`nPress $which on the remote NOW, two or three times. Listening for 15 seconds..." -ForegroundColor Cyan
   $r = Invoke-Script 'learn 15' ([ordered]@{})
   if ($r -contains 'NOHOOK') { Stop-Pack 'The key hook could not attach to the input service. Restart the TV and try again.' }
   return @($r | Where-Object { $_ -match '^CODE \d+$' } | ForEach-Object { $_.Substring(5) })
@@ -101,10 +102,18 @@ if ($Learn) {
 if (-not $want.Count) {
   if ($Simulate) { Stop-Pack 'Add the pair to preview, for example -Map 1086=ok' }
   Write-Host 'Which button do you want to change? The button keeps working as usual while the tool listens.'
-  $codes = @(Get-Codes | Where-Object { $_ -notin '28', '272' })
-  if ($codes.Count -ne 1) { Stop-Pack "Expected one button, heard: $($codes -join ', '). Nothing was remapped. Try again and press only that button." }
-  $to = Read-Host "Heard button $($codes[0]). Which code should it send? Enter for OK"
+  $codes = @(Get-Codes 'the button you want to CHANGE' | Where-Object { $_ -notin '28', '272' })
+  if ($codes.Count -ne 1) { Stop-Pack "Expected one button, heard $($codes.Count). Nothing was remapped. Try again and press only that button." }
+  Write-Host "Heard button $($codes[0]). What should it do from now on?"
+  Write-Host "  Enter      the same as OK`n  P          the same as another button: you press that one next`n  a number   send that code"
+  $to = (Read-Host 'Your choice').Trim()
   if (-not $to) { $to = 'ok' }
+  if ($to -eq 'p') {
+    # OK has two codes, with the arrows and with the pointer: both mean OK here
+    $like = @(Get-Codes 'the button it should work LIKE' | ForEach-Object { if ($_ -in '28', '272') { 'ok' } else { $_ } } | Select-Object -Unique)
+    if ($like.Count -ne 1) { Stop-Pack "Expected one button, heard $($like.Count). Nothing was remapped. Try again and press only that button." }
+    $to = $like[0]
+  }
   $want = Read-Map "$($codes[0])=$to"
 }
 

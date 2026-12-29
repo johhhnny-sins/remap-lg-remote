@@ -1,13 +1,13 @@
 # Instructions for AI coding agents
 
-This repo changes what a button of an LG remote sends, on a rooted webOS TV, over SSH from a Windows PC. You are working on someone's real TV, as root.
+This repo makes any button of an LG remote (except OK) send the code of another button, on a rooted webOS TV, over SSH from a Windows PC. You are working on someone's real TV, as root.
 
 ## Workflow
 
 1. Ask for the IP address of the TV and, if needed, the path of the SSH key.
 2. Check the state, which changes nothing: `powershell -NoProfile -ExecutionPolicy Bypass -File remap-remote.ps1 -Tv <ip> -Status`
-3. Find the code with `-Learn`. It loads the key hook until the next restart, so ask first. Tell the user to press the button now: it listens for 15 seconds.
-4. Preview with `-Map <code>=ok -Simulate`, and say that the button loses its old function.
+3. Find the codes of both buttons with `-Learn`: the one to change and the one it should work like. It loads the key hook until the next restart, so ask first. Tell the user to press the button now: it listens for 15 seconds.
+4. Preview with `-Map <button>=<code> -Simulate` (`ok` stands for OK), and say that the button loses its old function.
 5. After the user confirms, run the same command without `-Simulate`. Let the user try the button.
 
 Undo: `powershell -NoProfile -ExecutionPolicy Bypass -File remap-remote.ps1 -Tv <ip> -Undo`
