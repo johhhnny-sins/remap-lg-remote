@@ -14,6 +14,12 @@ Remap LG Remote hace que un botón de tu mando LG Magic Remote cumpla la funció
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Leave a tip" height="46"></a>
 </p>
 
+**Por qué esta**
+
+- **Cualquier botón puede ser OK**: útil cuando el botón OK está gastado
+- **Sin buscar códigos**: pulsas los dos botones en el mando
+- **Un solo deshacer para todo**: **Undo.bat** devuelve a cada botón su función
+
 > [!NOTE]
 > **Versión inicial (0.1), probada en un solo televisor.** Ejecútala primero con `-Simulate`.
 

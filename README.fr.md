@@ -14,6 +14,12 @@ Remap LG Remote donne à un bouton de votre télécommande LG Magic Remote la fo
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Leave a tip" height="46"></a>
 </p>
 
+**Pourquoi celui-ci**
+
+- **N’importe quel bouton peut devenir OK** : utile quand le bouton OK est usé
+- **Aucun code à chercher** : vous appuyez sur les deux boutons de la télécommande
+- **Une seule annulation pour tout** : **Undo.bat** rend à chaque bouton son ancienne fonction
+
 > [!NOTE]
 > **Première version (0.1), testée sur un seul téléviseur.** Lancez-la d’abord avec `-Simulate`.
 

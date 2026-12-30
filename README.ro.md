@@ -14,6 +14,12 @@ Remap LG Remote pune un buton de pe telecomanda LG Magic Remote să facă treaba
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Leave a tip" height="46"></a>
 </p>
 
+**De ce asta**
+
+- **Orice buton poate deveni OK**: util când butonul OK s-a tocit
+- **Fără coduri de căutat**: apeși ambele butoane pe telecomandă
+- **O singură anulare pentru tot**: **Undo.bat** redă fiecărui buton funcția veche
+
 > [!NOTE]
 > **Versiune timpurie (0.1), testată pe un singur televizor.** Rulează întâi cu `-Simulate`.
 

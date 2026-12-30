@@ -14,6 +14,12 @@ Remap LG Remote makes a button of your LG Magic Remote do the job of another but
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Leave a tip" height="46"></a>
 </p>
 
+**Why this one**
+
+- **Any button can become OK**: useful when the OK button is worn out
+- **No codes to look up**: you press both buttons on the remote
+- **One undo for everything**: **Undo.bat** gives every button its old function back
+
 > [!NOTE]
 > **Early version (0.1), tested on one TV.** Run it with `-Simulate` first.
 

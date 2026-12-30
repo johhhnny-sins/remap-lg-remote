@@ -14,6 +14,12 @@ Remap LG Remote는 LG 매직 리모컨의 버튼이 다른 버튼의 역할을 �
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Leave a tip" height="46"></a>
 </p>
 
+**이 도구를 고르는 이유**
+
+- **어떤 버튼이든 OK로 바꿀 수 있음**: OK 버튼이 닳았을 때 유용합니다
+- **코드를 찾을 필요 없음**: 리모컨에서 두 버튼을 누르면 됩니다
+- **한 번에 모두 되돌리기**: **Undo.bat** 파일이 모든 버튼을 원래 기능으로 돌립니다
+
 > [!NOTE]
 > **초기 버전(0.1)이며 TV 한 대에서만 테스트했습니다.** 먼저 `-Simulate`로 실행해 보세요.
 

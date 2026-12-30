@@ -14,6 +14,12 @@ Remap LG Remote は、LG マジックリモコンのボタンに別のボタン�
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Leave a tip" height="46"></a>
 </p>
 
+**選ぶ理由**
+
+- **どのボタンも OK にできる**：OK ボタンが摩耗したときに便利です
+- **コードを調べる必要なし**：リモコンで 2 つのボタンを押すだけです
+- **まとめて元に戻せる**：**Undo.bat** がすべてのボタンを元の機能に戻します
+
 > [!NOTE]
 > **初期バージョン (0.1) です。テストしたテレビは 1 台だけです。** まず `-Simulate` で試してください。
 

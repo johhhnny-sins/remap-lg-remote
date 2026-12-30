@@ -14,6 +14,12 @@ Remap LG Remote 可以让 LG 动感遥控器（Magic Remote）上的一个按键
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Leave a tip" height="46"></a>
 </p>
 
+**为什么选它**
+
+- **任何按键都能变成 OK 键**：适合 OK 键磨损时使用
+- **无需查找代码**：直接在遥控器上按下两个按键
+- **一键全部撤销**：**Undo.bat** 会恢复所有按键的原有功能
+
 > [!NOTE]
 > **早期版本 (0.1)，只在一台电视上测试过。** 请先用 `-Simulate` 运行。
 

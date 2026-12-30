@@ -14,6 +14,12 @@ Remap LG Remote आपके LG Magic Remote के किसी बटन स�
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Leave a tip" height="46"></a>
 </p>
 
+**यही क्यों**
+
+- **कोई भी बटन OK बन सकता है**: OK बटन घिस जाए तो काम आता है
+- **कोड ढूँढने की ज़रूरत नहीं**: रिमोट पर दोनों बटन दबाएँ
+- **सबके लिए एक undo**: **Undo.bat** हर बटन का पुराना काम लौटा देता है
+
 > [!NOTE]
 > **शुरुआती वर्शन (0.1), सिर्फ़ एक टीवी पर जाँचा गया।** पहले इसे `-Simulate` के साथ चलाएँ।
 

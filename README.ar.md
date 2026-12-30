@@ -14,6 +14,12 @@
 <a href="https://buy.stripe.com/5kQ8wQ01hbys7MVbGQ5wI01"><img src="https://img.shields.io/badge/Leave_a_tip-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Leave a tip" height="46"></a>
 </p>
 
+**لماذا هذه الأداة**
+
+- **أي زر يمكن أن يصبح OK**: مفيد عندما يتلف زر OK
+- **لا رموز للبحث عنها**: تضغط الزرين على جهاز التحكم
+- **تراجع واحد عن كل شيء**: يعيد **Undo.bat** لكل زر وظيفته السابقة
+
 > [!NOTE]
 > **إصدار مبكر (0.1)، جرى اختباره على تلفاز واحد فقط.** شغّل الأداة أولًا مع `-Simulate`.
 
