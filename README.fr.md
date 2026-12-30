@@ -116,6 +116,15 @@ Codes relevés sur la télécommande MR24. Les vôtres peuvent être différents
 
 > Lis AGENTS.md. Mon téléviseur LG rooté est à l’adresse 192.168.1.50. Aide-moi à faire fonctionner un bouton de la télécommande comme un autre et demande-moi avant toute modification.
 
+## Comparaison avec d’autres outils
+
+| Outil | Taille | Comment choisir le bouton |
+|---|---|---|
+| **Remap LG Remote** | **0,5 MB, plus CleanYourTV** | **Vous appuyez dessus sur la télécommande** |
+| [LG Input Hook 1.5.1](https://github.com/Simon34545/lginputhook) | 2,9 MB | Vous cherchez son code dans un journal |
+
+Vérifié le 30 décembre 2026. LG Input Hook fonctionne sans CleanYourTV et peut aussi désactiver un bouton ou lancer une commande.
+
 ## Alternatives
 
 | Outil | Préférable si vous voulez |

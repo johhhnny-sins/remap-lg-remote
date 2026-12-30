@@ -116,6 +116,15 @@ Códigos vistos en el mando MR24. Los tuyos pueden ser distintos, así que compr
 
 > Lee AGENTS.md. Mi televisor LG con root está en 192.168.1.50. Ayúdame a que un botón del mando funcione como otro y pregúntame antes de cambiar nada.
 
+## Comparación con otras herramientas
+
+| Herramienta | Tamaño | Cómo eliges el botón |
+|---|---|---|
+| **Remap LG Remote** | **0,5 MB, más CleanYourTV** | **Lo pulsas en el mando** |
+| [LG Input Hook 1.5.1](https://github.com/Simon34545/lginputhook) | 2,9 MB | Buscas su código en un registro |
+
+Comprobado el 30 de diciembre de 2026. LG Input Hook funciona sin CleanYourTV y también puede desactivar un botón o ejecutar un comando.
+
 ## Alternativas
 
 | Herramienta | Es mejor si quieres |

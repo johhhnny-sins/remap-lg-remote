@@ -116,6 +116,15 @@ powershell -ExecutionPolicy Bypass -File .\remap-remote.ps1 -Tv 192.168.1.50 -Un
 
 > 阅读 AGENTS.md。我已 root 的 LG 电视地址是 192.168.1.50。帮我让遥控器上的一个按键代替另一个按键，在做任何更改之前先问我。
 
+## 与其他工具对比
+
+| 工具 | 大小 | 如何选择按键 |
+|---|---|---|
+| **Remap LG Remote** | **0.5 MB，另需 CleanYourTV** | **直接在遥控器上按下** |
+| [LG Input Hook 1.5.1](https://github.com/Simon34545/lginputhook) | 2.9 MB | 在日志中查找按键代码 |
+
+核对日期：2026 年 12 月 30 日。LG Input Hook 无需 CleanYourTV，还可以禁用按键或运行命令。
+
 ## 其他选择
 
 | 工具 | 更适合的需求 |

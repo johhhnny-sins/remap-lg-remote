@@ -116,6 +116,15 @@ Codes seen on the MR24 remote. Yours can be different, so check with `-Learn`:
 
 > Read AGENTS.md. My rooted LG TV is at 192.168.1.50. Help me make one button of the remote work as another one, and ask me before you change anything.
 
+## How it compares
+
+| Tool | Size | How you choose the button |
+|---|---|---|
+| **Remap LG Remote** | **0.5 MB, plus CleanYourTV** | **You press it on the remote** |
+| [LG Input Hook 1.5.1](https://github.com/Simon34545/lginputhook) | 2.9 MB | You find its code in a log |
+
+Checked on 30 December 2026. LG Input Hook works without CleanYourTV, and it can also disable a button or run a command.
+
 ## Alternatives
 
 | Tool | Better if you want |

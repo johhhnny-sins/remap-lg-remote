@@ -116,6 +116,15 @@ Codurile văzute pe telecomanda MR24. Ale tale pot fi altele, așa că verifică
 
 > Citește AGENTS.md. Televizorul meu LG cu root e la 192.168.1.50. Ajută-mă să pun un buton de pe telecomandă să facă treaba altuia și întreabă-mă înainte să schimbi ceva.
 
+## Față de alte programe
+
+| Unealtă | Mărime | Cum alegi butonul |
+|---|---|---|
+| **Remap LG Remote** | **0,5 MB, plus CleanYourTV** | **Îl apeși pe telecomandă** |
+| [LG Input Hook 1.5.1](https://github.com/Simon34545/lginputhook) | 2,9 MB | Îi cauți codul într-un jurnal |
+
+Verificat pe 30 decembrie 2026. LG Input Hook merge fără CleanYourTV și poate și să dezactiveze un buton sau să ruleze o comandă.
+
 ## Alternative
 
 | Unealtă | E mai bună dacă vrei |
